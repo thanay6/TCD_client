@@ -1,0 +1,5 @@
+export default function DashboardPage({ navigate }) {
+  return (
+    <div className="page-background"><section className="dashboard-page section"><div className="eyebrow">CONSULTANT WORKSPACE</div><h1>Your directory<br /><span>dashboard.</span></h1><p className="dashboard-intro">This is the planned home for profile management, leads, availability, and membership.</p><div className="dashboard-grid"><div className="dashboard-card"><span>01</span><h2>Profile & portfolio</h2><p>Update your expertise, experience, rates, and work samples.</p><button className="text-link" type="button" onClick={() => navigate('join')}>Complete profile →</button></div><div className="dashboard-card"><span>02</span><h2>Project leads</h2><p>Review relevant opportunities and manage your lead access.</p><button className="text-link" type="button" onClick={() => navigate('directory')}>Explore the directory →</button></div><div className="dashboard-card"><span>03</span><h2>Membership</h2><p>Understand eligibility, badges, and plan benefits.</p><button className="text-link" type="button" onClick={() => navigate('plans')}>View membership plans →</button></div></div></section></div>
+  )
+}

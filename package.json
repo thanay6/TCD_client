@@ -1,5 +1,5 @@
 {
-  "name": "tcd-client",
+  "name": "tcd",
   "private": true,
   "version": "0.0.0",
   "type": "module",
