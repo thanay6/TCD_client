@@ -1,0 +1,23 @@
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  --sidebar-bg: #17243a;
+  --sidebar-text: #cbd5e1;
+
+  --navbar-bg: #ffffff;
+  --main-bg: #f5f7fb;
+
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+
+  --border-color: #e2e8f0;
+
+  --success: #16a34a;
+  --danger: #dc2626;
+
+  --sidebar-width: 250px;
+  --navbar-height: 65px;
+
+  --border-radius: 8px;
+}

@@ -1,0 +1,138 @@
+
+.subscriptions-page {
+  width: 100%;
+  padding: 24px;
+  color: #1e293b;
+}
+
+.subscriptions-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.subscriptions-page .page-header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.subscriptions-page .page-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.subscriptions-page button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  background: #fff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.subscriptions-page button:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.subscriptions-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.subscriptions-page .table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.subscriptions-page table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.subscriptions-page thead {
+  background: #f8fafc;
+}
+
+.subscriptions-page th {
+  padding: 15px 18px;
+  text-align: left;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.subscriptions-page td {
+  padding: 15px 18px;
+  font-size: 13px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.subscriptions-page tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.subscriptions-page tbody tr:hover {
+  background: #f8fafc;
+}
+
+.subscriptions-page td button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: #2563eb;
+  border-color: #dbeafe;
+  background: #eff6ff;
+}
+
+.subscriptions-page td button:hover {
+  background: #dbeafe;
+}
+
+.subscriptions-page .pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.subscriptions-page .pagination span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .subscriptions-page {
+    padding: 16px;
+  }
+
+  .subscriptions-page .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .subscriptions-page .pagination {
+    justify-content: center;
+  }
+}
