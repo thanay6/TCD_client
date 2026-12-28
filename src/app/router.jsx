@@ -15,8 +15,13 @@ import AdminDetails from "../features/admin/pages/AdminDetails";
 import SkillsPage from "../features/skills/pages/SkillsPage";
 import ProtectedRoute from "../routes/ProtectedRoute";
 import MainLayout from "../layouts/MainLayout";
-
+import PlansPage from "../features/admin/plans/pages/PlansPage";
+import CreatePlanPage from "../features/admin/plans/pages/CreatePlanPage";
+import PlanDetailsPage from "../features/admin/plans/pages/PlanDetailsPage";
+import EditPlanPage from "../features/admin/plans/pages/EditPlanPage";
 import useAuthStore from "../features/auth/store/authStore";
+import SubscriptionsPage from "../features/admin/subscriptions/pages/SubscriptionsPage";
+import SubscriptionDetailsPage from "../features/admin/subscriptions/pages/SubscriptionDetailsPage";
 
 const RoleRedirect = () => {
   const role = useAuthStore((state) => state.role);
@@ -73,17 +78,61 @@ const router = createBrowserRouter([
             path: "skills",
             element: <SkillsPage />,
           },
+          {
+            path: "plans",
+            element: <PlansPage />,
+          },
+          {
+            path: "plans/create",
+            element: <CreatePlanPage />,
+          },
+          {
+            path: "plans/:id",
+            element: <PlanDetailsPage />,
+          },
+          {
+            path: "plans/:id/edit",
+            element: <EditPlanPage />,
+          },
+          {
+            path: "subscriptions",
+            element: <SubscriptionsPage />,
+          },
+          {
+            path: "subscriptions/:subscriptionId",
+            element: <SubscriptionDetailsPage />,
+          },
         ],
       },
     ],
   },
 
   {
-    element: <ProtectedRoute allowedRoles={["CLIENT"]} />,
+    path: "/client",
+    element: (
+      <ProtectedRoute allowedRoles={["CLIENT"]} />
+    ),
     children: [
       {
-        path: "/client/dashboard",
-        element: <ClientDashboard />,
+        element: <MainLayout />,
+        children: [
+          {
+            path: "dashboard",
+            element: <ClientDashboard />,
+          },
+          // {
+          //   path: "plans",
+          //   element: <PlansPage />,
+          // },
+          // {
+          //   path: "plans/:id",
+          //   element: <PlanDetailsPage />,
+          // },
+          // {
+          //   path: "subscriptions/:subscriptionId",
+          //   element: <SubscriptionDetailsPage />,
+          // },
+        ],
       },
     ],
   },

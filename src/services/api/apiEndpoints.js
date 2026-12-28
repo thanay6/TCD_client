@@ -24,20 +24,29 @@ const API_ENDPOINTS = {
   },
 
   PLANS: {
-    CREATE: "/plan/create",
-    LIST: "/plan/get",
-    BY_ID: (id) => `/plan/by/${id}`,
-    RAZORPAY: "/plan/get-razorpay-plans",
+    CREATE: "/plans/create",
+    LIST: "/plans/get",
+    DETAILS: (id) => `/plans/by/${id}`,
+    UPDATE: (id) => `/plans/${id}`,
+    DELETE: (id) => `/plans/${id}`,
+
+    RAZORPAY_DETAILS: (razorpayPlanId) =>
+      `/plans/razorpay/${razorpayPlanId}`,
+
+    RAZORPAY_LIST: "/plans/get-razorpay-plans",
   },
 
   SUBSCRIPTIONS: {
-    CREATE: "/subscription/subscribe",
+    LIST: "/subscriptions",
+    DETAILS: (subscriptionId) =>
+      `/subscriptions/details/${subscriptionId}`,
   },
 
   TRANSACTIONS: {
     VERIFY: "/transactions/verify-payment",
     FAILURE: "/transactions/payment-failure",
   },
+
 };
 
 export default API_ENDPOINTS;

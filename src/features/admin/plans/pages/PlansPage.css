@@ -1,0 +1,136 @@
+.admin-plans-page {
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+.page-header p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.secondary-button {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.plans-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.plans-toolbar input {
+  width: min(360px, 100%);
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+}
+
+.plans-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.plans-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.plans-table th,
+.plans-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.plans-table th {
+  background: #f9fafb;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-actions button {
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  border: 0;
+  border-radius: 5px;
+  background: #f3f4f6;
+  cursor: pointer;
+}
+
+.table-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.empty-cell,
+.page-loading,
+.page-error {
+  padding: 28px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.page-error {
+  color: #b91c1c;
+}
+
+@media (max-width: 640px) {
+  .admin-plans-page {
+    padding: 16px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .plans-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .plans-toolbar input {
+    width: auto;
+  }
+}

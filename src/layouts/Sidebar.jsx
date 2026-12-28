@@ -5,6 +5,7 @@ import {
   Settings,
   FileText,
   Code,
+  CreditCard,
   X,
 } from "lucide-react";
 
@@ -25,6 +26,16 @@ const menuItems = [
     name: "Skills",
     path: "/admin/skills",
     icon: Code,
+  },
+  {
+    name: "Plans",
+    path: "/admin/plans",
+    icon: CreditCard,
+  },
+  {
+    name: "Subscriptions",
+    path: "/admin/subscriptions",
+    icon: CreditCard,
   },
   {
     name: "Users",
