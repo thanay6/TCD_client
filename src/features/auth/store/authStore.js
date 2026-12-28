@@ -3,7 +3,18 @@ import { create } from "zustand";
 import authService from "../services/authService";
 
 const normalizeRole = (role) =>
-  String(role || "").toUpperCase();
+  String(role || "").trim().toUpperCase();
+
+const extractUser = (response) => {
+  return (
+    response?.user ??
+    response?.profile ??
+    response?.data?.user ??
+    response?.data?.profile ??
+    response?.data ??
+    response
+  );
+};
 
 const useAuthStore = create((set) => ({
   user: null,
@@ -12,33 +23,52 @@ const useAuthStore = create((set) => ({
   isLoading: true,
 
   login: async (credentials) => {
-    const result = await authService.login(credentials);
+    try {
+      const result = await authService.login(credentials);
 
-    localStorage.setItem("accessToken", result.token);
+      localStorage.setItem("accessToken", result.token);
 
-    const user = result.data?.user ||
-      result.data?.profile ||
-      result.data;
+      const user = extractUser(result.data);
 
-    const role = normalizeRole(
-      user?.role || user?.loginAs || credentials.loginAs
-    );
+      console.log(user)
 
-    const expectedRole = normalizeRole(credentials.loginAs);
+      const role = normalizeRole(
+        user?.role || user?.loginAs
+      );
 
-    if (role !== expectedRole) {
-      authService.logout();
-      throw new Error("Account role does not match selected login type");
+      const expectedRole = normalizeRole(
+        credentials.loginAs
+      );
+
+      if (
+        !user ||
+        !["ADMIN", "CLIENT", "CONSULTANT"].includes(role) ||
+        role !== expectedRole
+      ) {
+        authService.logout();
+        throw new Error(
+          "Account role does not match selected login type"
+        );
+      }
+
+      set({
+        user,
+        role,
+        isAuthenticated: true,
+        isLoading: false,
+      });
+
+      return user;
+    } catch (error) {
+      set({
+        user: null,
+        role: null,
+        isAuthenticated: false,
+        isLoading: false,
+      });
+
+      throw error;
     }
-
-    set({
-      user,
-      role,
-      isAuthenticated: true,
-      isLoading: false,
-    });
-
-    return user;
   },
 
   checkAuth: async () => {
@@ -56,14 +86,24 @@ const useAuthStore = create((set) => ({
     }
 
     try {
-      const user = await authService.getProfile();
+      const response = await authService.getProfile();
+
+      console.log("Profile API response:", response);
+
+      const user = extractUser(response);
 
       const role = normalizeRole(
         user?.role || user?.loginAs
       );
 
-      if (!["ADMIN", "CLIENT", "CONSULTANT"].includes(role)) {
-        throw new Error("Invalid user role");
+      console.log("Extracted user:", user);
+      console.log("Authenticated role:", role);
+
+      if (
+        !user ||
+        !["ADMIN", "CLIENT", "CONSULTANT"].includes(role)
+      ) {
+        throw new Error("Invalid user profile or role");
       }
 
       set({
@@ -75,6 +115,8 @@ const useAuthStore = create((set) => ({
 
       return true;
     } catch (error) {
+      console.error("Authentication check failed:", error);
+
       authService.logout();
 
       set({

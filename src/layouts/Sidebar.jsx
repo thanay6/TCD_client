@@ -11,28 +11,33 @@ import { NavLink } from 'react-router-dom';
 
 const menuItems = [
   {
-    name: 'Dashboard',
-    path: '/dashboard',
+    name: "Dashboard",
+    path: "/admin/dashboard",
     icon: LayoutDashboard,
   },
   {
-    name: 'Users',
-    path: '/users',
+    name: "Admins",
+    path: "/admin/admin",
     icon: Users,
   },
   {
-    name: 'Products',
-    path: '/products',
+    name: "Users",
+    path: "/admin/users",
+    icon: Users,
+  },
+  {
+    name: "Products",
+    path: "/admin/products",
     icon: ShoppingBag,
   },
   {
-    name: 'Reports',
-    path: '/reports',
+    name: "Reports",
+    path: "/admin/reports",
     icon: FileText,
   },
   {
-    name: 'Settings',
-    path: '/settings',
+    name: "Settings",
+    path: "/admin/settings",
     icon: Settings,
   },
 ];

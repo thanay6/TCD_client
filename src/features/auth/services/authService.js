@@ -32,7 +32,14 @@ const authService = {
       API_ENDPOINTS.AUTH.PROFILE
     );
 
-    return response.data.data;
+    const body = response.data;
+
+    return body?.data?.profile ??
+      body?.data?.user ??
+      body?.data ??
+      body?.profile ??
+      body?.user ??
+      body;
   },
 
   logout: () => {

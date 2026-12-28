@@ -8,7 +8,7 @@ const homeRoutes = {
   CONSULTANT: "/consultant/dashboard",
 };
 
-const ProtectedRoute = ({ allowedRoles }) => {
+const ProtectedRoute = ({ allowedRoles = [] }) => {
   const isAuthenticated = useAuthStore(
     (state) => state.isAuthenticated
   );
@@ -21,14 +21,21 @@ const ProtectedRoute = ({ allowedRoles }) => {
     (state) => state.isLoading
   );
 
+  // Wait until authentication verification finishes
   if (isLoading) {
-    return <div>Checking authentication...</div>;
+    return (
+      <div className="auth-loading">
+        Checking authentication...
+      </div>
+    );
   }
 
+  // Redirect unauthenticated users
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
+  // Prevent users from accessing unauthorized routes
   if (!allowedRoles.includes(role)) {
     return (
       <Navigate

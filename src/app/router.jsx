@@ -9,6 +9,9 @@ import Login from "../features/auth/pages/Login";
 import AdminDashboard from "../features/admin/pages/AdminDashboard";
 import ClientDashboard from "../features/client/pages/ClientDashboard";
 import ConsultantDashboard from "../features/consultant/pages/ConsultantDashboard";
+import AdminList from "../features/admin/pages/AdminList";
+import AdminForm from "../features/admin/pages/AdminForm";
+import AdminDetails from "../features/admin/pages/AdminDetails";
 
 import ProtectedRoute from "../routes/ProtectedRoute";
 import MainLayout from "../layouts/MainLayout";
@@ -38,6 +41,7 @@ const router = createBrowserRouter([
     element: <Login />,
   },
 
+
   {
     element: <ProtectedRoute allowedRoles={["ADMIN"]} />,
     children: [
@@ -48,6 +52,22 @@ const router = createBrowserRouter([
           {
             path: "dashboard",
             element: <AdminDashboard />,
+          },
+          {
+            path: "admin",
+            element: <AdminList />,
+          },
+          {
+            path: "admin/create",
+            element: <AdminForm />,
+          },
+          {
+            path: "admin/:id",
+            element: <AdminDetails />,
+          },
+          {
+            path: "admin/:id/edit",
+            element: <AdminForm />,
           },
         ],
       },
