@@ -16,9 +16,11 @@ const API_ENDPOINTS = {
     BY_ID: (id) => `/users/${id}`,
     STATUS: (id) => `/users/${id}/status`,
   },
-
   SKILLS: {
     BASE: "/skill",
+    LIST: "/skill",
+    CREATE: "/skill",
+    DELETE: (id) => `/skill/${id}`,
   },
 
   PLANS: {

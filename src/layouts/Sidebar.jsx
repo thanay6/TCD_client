@@ -4,8 +4,9 @@ import {
   ShoppingBag,
   Settings,
   FileText,
+  Code,
   X,
-} from 'lucide-react';
+} from "lucide-react";
 
 import { NavLink } from 'react-router-dom';
 
@@ -19,6 +20,11 @@ const menuItems = [
     name: "Admins",
     path: "/admin/admin",
     icon: Users,
+  },
+  {
+    name: "Skills",
+    path: "/admin/skills",
+    icon: Code,
   },
   {
     name: "Users",

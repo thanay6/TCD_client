@@ -12,7 +12,7 @@ import ConsultantDashboard from "../features/consultant/pages/ConsultantDashboar
 import AdminList from "../features/admin/pages/AdminList";
 import AdminForm from "../features/admin/pages/AdminForm";
 import AdminDetails from "../features/admin/pages/AdminDetails";
-
+import SkillsPage from "../features/skills/pages/SkillsPage";
 import ProtectedRoute from "../routes/ProtectedRoute";
 import MainLayout from "../layouts/MainLayout";
 
@@ -68,6 +68,10 @@ const router = createBrowserRouter([
           {
             path: "admin/:id/edit",
             element: <AdminForm />,
+          },
+          {
+            path: "skills",
+            element: <SkillsPage />,
           },
         ],
       },
